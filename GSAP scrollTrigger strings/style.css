@@ -1,0 +1,242 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:ital,wght@0,500..600;1,500..600&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    margin: 0;
+    padding: 0px;
+}
+
+html,
+body {
+    width: 100%;
+    margin: 0;
+    padding: 0px;
+}
+
+body {
+
+    --strokeDashoffset: 0;
+
+    background: #131417;
+    font-size: 1.2rem;
+    font-weight: 400;
+    font-style: normal;
+    color: #FFFFFF;
+    overflow-x: clip;
+}
+
+main {
+
+    display: flex;
+    justify-content: center;
+    position: relative;
+    width: 740px;
+    height: 2000px;
+    padding: 0px;
+    margin-left: auto;
+    margin-right: auto;
+
+    cards {
+
+        display: block;
+        width: 300px;
+        position: absolute;
+        top: 0px;
+        z-index: 10;
+
+        cardWrapper {
+
+            display: block;
+            position: relative;
+            width: 300px;
+            height: 450px;
+            border-radius: 20px;
+            margin-top: 25px;
+            margin-bottom: 25px;
+
+            &::before {
+                content: " ";
+                display: block;
+                position: absolute;
+                z-index: 0;
+                width: inherit;
+                height: inherit;
+                border-radius: inherit;
+                background-color: #0004;
+                backdrop-filter: blur(8px);
+
+            }
+
+            &::after {
+                position: absolute;
+                left: 0px;
+                top: 0px;
+                z-index: 0;
+                display: block;
+                content: "";
+                width: 300px;
+                height: 450px;
+                border-radius: 20px;
+                animation: rotateCorners 12s linear 1s infinite;
+                background: conic-gradient(#9c27b0 20%, #e6b71d, #16a242, #03b0ea);
+                mask: url("#cornerMask");
+                filter: blur(3px) saturate(2) brightness(1);
+            }
+
+            card {
+
+                display: block;
+                width: 300px;
+                height: 450px;
+                border-radius: 20px;
+                outline: 1px solid #FFF1;
+                background-color: #252830AA;
+                color: #FFFFFF;
+                position: relative;
+                mask-composite: subtract;
+
+
+                &#codepen {
+                    background-color: #63646688;
+                    mask-image: url(#block), url(#codepenMask);
+
+                    &::before {
+                        mask: url(#codepenMask2);
+                    }
+                }
+
+                &#html {
+                    mask-image: url(#block), url(#htmlMask);
+
+                    &::before {
+                        mask: url(#htmlMask2);
+                    }
+                }
+
+                &#css {
+                    mask-image: url(#block), url(#cssMask);
+
+                    &::before {
+                        mask: url(#cssMask2);
+                    }
+                }
+
+                &#js {
+                    mask-image: url(#block), url(#jsMask);
+
+                    &::before {
+                        mask: url(#jsMask2);
+                    }
+                }
+
+                &::before {
+                    position: absolute;
+                    left: 0px;
+                    top: 0px;
+                    z-index: 0;
+                    display: block;
+                    content: "";
+                    width: 300px;
+                    height: 450px;
+                    background: linear-gradient(-45deg, #912acd 20%, #e6b71d, #16a242, #03b0ea 70%);
+                    opacity: 0.6;
+                }
+
+
+                header,
+                code {
+
+                    display: block;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    height: 310px;
+                    padding: 20px;
+                    text-overflow: clip;
+                    filter: brightness(1.4);
+                    overflow: hidden;
+                    mix-blend-mode: plus-lighter;
+
+                    &.type {
+                        font-family: "Source Code Pro", monospace;
+                        font-optical-sizing: auto;
+                        font-style: normal;
+                    }
+
+                }
+
+                header {
+                    font-size: 34px;
+                    font-weight: 600;
+                    background: linear-gradient(-45deg, #912acd 20%, #e6b71d, #16a242, #03b0ea 70%, #03b0ea);
+                    background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                }
+
+                code {
+                    font-size: 15px;
+                    line-height: 20px;
+                    font-weight: 500;
+                    background: linear-gradient(45deg, #b169db 20%, #f7d152, #46cf71, #0fbffa 70%, #03b0ea);
+                    background-clip: text;
+                    -webkit-text-fill-color: transparent;
+
+                    dd {
+                        margin-left: 20px;
+                    }
+                }
+
+            }
+        }
+    }
+
+
+    #svgPaths {
+
+        position: absolute;
+        top: 75px;
+        z-index: -1;
+        width: 740px;
+        height: 2000px;
+
+        use {
+
+            fill: none;
+            stroke: url(#cl1);
+            stroke-linecap: round;
+            stroke-width: var(--dot);
+            stroke-dashoffset: var(--strokeDashoffset);
+
+            &[href="#linePath01"] {
+                --dot: 20px;
+                --gap: 50px;
+                stroke-dasharray: var(--dot) var(--gap) 120px var(--gap) var(--dot) var(--gap) 300px var(--gap) var(--dot) var(--gap) 150px var(--gap) var(--dot) 20000px;
+            }
+
+            &[href="#linePath02"] {
+                --dot: 34px;
+                --gap: 60px;
+                stroke-dasharray: var(--dot) var(--gap) 120px var(--gap) var(--dot) var(--gap) 300px var(--gap) var(--dot) var(--gap) 150px var(--gap) var(--dot) 20000px;
+            }
+
+            &[href="#linePath03"] {
+                --dot: 25px;
+                --gap: 40px;
+                stroke-dasharray: var(--dot) var(--gap) 120px var(--gap) var(--dot) var(--gap) 250px var(--gap) var(--dot) var(--gap) 150px var(--gap) var(--dot) 20000px;
+            }
+
+            &[href="#linePath04"] {
+                --dot: 40px;
+                --gap: 70px;
+                stroke-dasharray: var(--dot) var(--gap) 100px var(--gap) var(--dot) var(--gap) 200px var(--gap) var(--dot) 20000px;
+            }
+
+        }
+
+    }
+}
